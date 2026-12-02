@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card shadow-sm mb-4">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <h4 class="mb-0">{{ produto.cod_sku }} - {{ produto.nome }}</h4>
+        <a href="{% url 'produto_list' %}" class="btn btn-sm btn-secondary">Voltar</a>
+    </div>
+    <div class="card-body">
+        <p><strong>Categoria:</strong> {{ produto.categoria.nome }}</p>
+        <p><strong>Preço:</strong> R$ {{ produto.preco }}</p>
+        <p><strong>Estoque Atual:</strong> {{ produto.qt_estoque }} unidades</p>
+        <p><strong>Fornecedores:</strong> 
+            {% for f in produto.fornecedores.all %}{{ f.razao_social }}{% if not forloop.last %}, {% endif %}{% empty %}Nenhum vinculado{% endfor %}
+        </p>
+        <p><strong>Descrição:</strong> {{ produto.descricao|default:"Sem descrição" }}</p>
+    </div>
+</div>
+
+<h5>Histórico de Entradas e Saídas deste Produto</h5>
+<ul class="list-group">
+    {% for mov in movimentacoes %}
+    <li class="list-group-item d-flex justify-content-between">
+        <span>{{ mov.id }} - <strong>{{ mov.get_tipo_display }}</strong> (por {{ mov.usuario.username }})</span>
+        <span class="fw-bold">{{ mov.qt }} un.</span>
+    </li>
+    {% empty %}
+    <li class="list-group-item">Nenhuma movimentação registrada.</li>
+    {% endfor %}
+</ul>
+{% endblock %}

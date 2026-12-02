@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center align-items-center" style="min-height: 70vh;">
+    <div class="col-md-5 col-lg-4">
+        <div class="card border-0 shadow rounded-4">
+            <div class="card-body p-4 p-sm-5">
+                <div class="text-center mb-4">
+                    <div class="bg-primary bg-opacity-10 text-primary d-inline-flex p-3 rounded-circle mb-3">
+                        <i class="bi bi-box-seam-fill fs-2"></i>
+                    </div>
+                    <h4 class="fw-bold">GestãoEstoque</h4>
+                    <p class="text-muted small">Acesse sua conta para gerenciar o inventário</p>
+                </div>
+
+                <form method="post">
+                    {% csrf_token %}
+                    {% for field in form %}
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold small">{{ field.label }}</label>
+                            <input type="{{ field.field.widget.input_type }}" 
+                                   name="{{ field.name }}" 
+                                   class="form-control form-control-lg fs-6" 
+                                   required>
+                            {% if field.errors %}
+                                <div class="text-danger small mt-1">{{ field.errors|striptags }}</div>
+                            {% endif %}
+                        </div>
+                    {% endfor %}
+
+                    {% if form.non_field_errors %}
+                        <div class="alert alert-danger py-2 small">
+                            Usuário ou senha inválidos.
+                        </div>
+                    {% endif %}
+
+                    <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold mt-2">
+                        Entrar no Sistema <i class="bi bi-arrow-right ms-1"></i>
+                    </button>
+                </form>
+
+                <hr class="my-4">
+                <p class="text-center text-muted small mb-0">
+                    Ainda não tem acesso? <a href="{% url 'register' %}" class="fw-semibold text-decoration-none">Criar conta</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
