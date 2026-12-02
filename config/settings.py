@@ -135,6 +135,7 @@ LOGIN_URL = 'login'
 LOGIN_REDIRECT_URL = 'home'
 LOGOUT_REDIRECT_URL = 'login'
 
+# Configurações do django-jazzmin usado para editar o layout do django-admin
 JAZZMIN_SETTINGS = {
     "site_title": "GestãoEstoque Admin",
     "site_header": "GestãoEstoque",

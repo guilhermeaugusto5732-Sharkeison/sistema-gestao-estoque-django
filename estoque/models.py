@@ -2,13 +2,15 @@ from django.db import models
 from django.contrib.auth.models import User
 from django.core.exceptions import ValidationError
 
+# A classe Categoria para selecionar o atributo categoria de um Produto
 class Categoria(models.Model):
     nome = models.CharField(max_length=100, unique=True)
     descricao = models.TextField(blank=True, null=True)
 
     def __str__(self):
         return self.nome
-    
+
+# A classe Fornecedor sendo usada em Produto também    
 class Fornecedor(models.Model):
     razao_social = models.CharField(max_length=150)
     cnpj = models.CharField(max_length=18, unique=True)
@@ -18,6 +20,7 @@ class Fornecedor(models.Model):
     def __str__(self):
         return self.razao_social
 
+# A classe Produto que é a principal e a que servirá para realizar as Movimentacao
 class Produto(models.Model):
     nome = models.CharField(max_length=150)
     cod_sku = models.CharField(max_length=50, unique=True, verbose_name='Código/SKU')
@@ -41,13 +44,15 @@ class Movimentacao(models.Model):
     qt = models.PositiveIntegerField()
     usuario = models.ForeignKey(User, on_delete=models.PROTECT)
 
+    # O clean serve para garantir que não exista Saída de mercadorias maior que o estoque
     def clean(self):
         if self.tipo == "S" and self.produto_id:
             if self.qt>self.produto.qt_estoque:
                 raise ValidationError(
                     f"Estoque insuficiente! Disponível - {self.produto.qt_estoque} unidades."
                 )
-    
+
+    # O save serve para alterar no produto a quantidade no estoque após a operação 
     def save(self, *args, **kwargs):
         if not self.pk:
             self.clean()

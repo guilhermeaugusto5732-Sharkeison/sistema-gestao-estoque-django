@@ -1,6 +1,7 @@
 from django import forms
 from .models import Produto, Categoria, Fornecedor, Movimentacao
 
+# A classe que gera os formulários do produto
 class ProdutoForm(forms.ModelForm):
     class Meta:
         model = Produto
@@ -18,6 +19,7 @@ class ProdutoForm(forms.ModelForm):
             'ativo': forms.CheckboxInput(attrs={'class': 'form-check-input'}),
         }
 
+# Formulários das movimentações
 class MovimentacaoForm(forms.ModelForm):
     class Meta:
         model = Movimentacao
@@ -28,6 +30,7 @@ class MovimentacaoForm(forms.ModelForm):
             'qt': forms.NumberInput(attrs={'class': 'form-control', 'min': '1'}),
         }
 
+    # Salva-guarda para impedir movimentações de quantidades nulas ou negativas
     def clean_qt(self):
         qtd = self.cleaned_data.get('qt')
         if qtd <= 0:

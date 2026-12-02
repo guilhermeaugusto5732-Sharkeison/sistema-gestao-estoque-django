@@ -22,17 +22,17 @@ class HomeView(LoginRequiredMixin, TemplateView):
         context['ultimas_movimentacoes'] = Movimentacao.objects.select_related('produto', 'usuario').order_by('-id')[:5]
         return context
 
-# CRUD DE PRODUTOS
+# CRUD DE PRODUTOS(Create, Read, Update, Delete)
 class ProdutoListView(LoginRequiredMixin, ListView):
     model = Produto
     template_name = 'estoque/produto_list.html'
     context_object_name = 'produtos'
 
     def get_queryset(self):
-        # Uso obrigatório de select_related, prefetch_related e exclude (RF04)
+        # Uso obrigatório de select_related, prefetch_related e exclude
         queryset = Produto.objects.select_related('categoria').prefetch_related('fornecedores').exclude(ativo=False)
         
-        # Funcionalidade de Pesquisa (RF09)
+        # Funcionalidade de Pesquisa
         busca = self.request.GET.get('busca')
         if busca:
             queryset = queryset.filter(
@@ -83,6 +83,6 @@ class MovimentacaoCreateView(LoginRequiredMixin, SuccessMessageMixin, CreateView
     success_message = "Movimentação registrada e estoque atualizado!"
 
     def form_valid(self, form):
-        # Associa automaticamente o usuário logado à movimentação (RF08)
+        # Associa automaticamente o usuário logado à movimentação
         form.instance.usuario = self.request.user
         return super().form_valid(form)
